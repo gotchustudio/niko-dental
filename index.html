@@ -25,6 +25,11 @@
     "postalCode": "44600",
     "addressCountry": "NP"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 27.7255269,
+    "longitude": 85.2784061
+  },
   "telephone": "+97715249192",
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -582,7 +587,15 @@
   .hours-row .day{ color:var(--navy); font-weight:600; }
   .hours-row.closed .time{ color:var(--teal-deep); font-weight:800; }
   .map-embed{ position:relative; min-height:380px; background:var(--blush); }
-  .map-embed iframe{ width:100%; height:100%; border:0; position:absolute; inset:0; }
+  .map-link{ position:absolute; inset:0; display:block; }
+  .map-embed iframe{ width:100%; height:100%; border:0; position:absolute; inset:0; pointer-events:none; }
+  .map-link-label{
+    position:absolute; left:50%; bottom:20px; transform:translateX(-50%);
+    z-index:1; padding:12px 18px; border-radius:11px; background:var(--white);
+    color:var(--navy); font-family:'Manrope',sans-serif; font-size:14px; font-weight:700;
+    box-shadow:0 8px 24px rgba(7,86,91,0.2); white-space:nowrap;
+  }
+  .map-link:hover .map-link-label{ background:var(--mint); }
   @media (max-width:860px){ .contact-grid{ grid-template-columns:1fr; } .contact-info{ padding:36px; } .map-embed{ min-height:300px; } }
 
   /* Emergency callout */
@@ -994,13 +1007,16 @@
             <div class="hours-row closed"><span class="day">Saturday</span><span class="time">CLOSED</span></div>
           </div>
           <div style="margin-top:30px;">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=P7CP%2B3M2%2C%20Ring%20Road%2C%20Nagarjun%2C%20Bagmati%20Province%2044600%2C%20Nepal" target="_blank" rel="noopener" class="btn btn-outline">Open in Google Maps
+            <a href="https://www.google.com/maps/place/Niko+Dental+and+Healthcare+-+Thulo+Bharyang+Branch/@27.7255269,85.2784061,15z" target="_blank" rel="noopener" class="btn btn-outline">Open in Google Maps
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </div>
         <div class="map-embed">
-          <iframe src="https://maps.google.com/maps?q=P7CP%2B3M2%2C%20Ring%20Road%2C%20Nagarjun%2C%20Bagmati%20Province%2044600%2C%20Nepal&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Map of Niko Dental and Healthcare, Thulo Bharyang Branch, P7CP+3M2 Ring Road, Nagarjun" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="map-link" href="https://www.google.com/maps/place/Niko+Dental+and+Healthcare+-+Thulo+Bharyang+Branch/@27.7255269,85.2784061,15z" target="_blank" rel="noopener" aria-label="Open Niko Dental and Healthcare - Thulo Bharyang Branch at 27.7255269, 85.2784061 in Google Maps">
+            <iframe src="https://maps.google.com/maps?q=27.7255269%2C85.2784061&amp;z=17&amp;output=embed" title="Map centered on Niko Dental and Healthcare, Thulo Bharyang Branch at 27.7255269, 85.2784061" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" aria-hidden="true"></iframe>
+            <span class="map-link-label" aria-hidden="true">Open this location in Google Maps</span>
+          </a>
         </div>
       </div>
 
